@@ -20,35 +20,32 @@ func main() {
 
 }
 
-type Language string
+type language string
 
 const (
-	English    Language = "en"
-	Hindi      Language = "hi"
-	Marathi    Language = "mr"
-	Punjabi    Language = "pa"
-	Rajasthani Language = "raj"
-	Gujarati   Language = "gu"
-	Tamil      Language = "ta"
+	English    language = "en"
+	Hindi      language = "hi"
+	Marathi    language = "mr"
+	Punjabi    language = "pa"
+	Rajasthani language = "raj"
+	Gujarati   language = "gu"
+	Tamil      language = "ta"
 )
 
-func greet(l Language) string {
-	switch l {
-	case English:
-		return "Hello, World!"
-	case Hindi:
-		return "नमस्ते, दुनिया!"
-	case Marathi:
-		return "नमस्कार, जग!"
-	case Punjabi:
-		return "ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਦੁਨਿਆ!"
-	case Rajasthani:
-		return "राम राम, दुनिया!"
-	case Gujarati:
-		return "નમસ્તે, દુનિયા!"
-	case Tamil:
-		return "வணக்கம், உலகம்!"
-	default:
-		return ""
+var phrasebook = map[language]string{
+	English:    "Hello, World!",
+	Hindi:      "नमस्ते, दुनिया!",
+	Marathi:    "नमस्कार, जग!",
+	Punjabi:    "ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਦੁਨਿਆ!",
+	Rajasthani: "राम राम, दुनिया!",
+	Gujarati:   "નમસ્તે, દુનિયા!",
+	Tamil:      "வணக்கம், உலகம்!",
+}
+
+func greet(l language) string {
+	greeting, ok := phrasebook[l]
+	if !ok {
+		fmt.Printf("Language %q not found!", l)
 	}
+	return greeting
 }

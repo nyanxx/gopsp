@@ -1,6 +1,8 @@
 package main
 
-import "testing"
+import (
+	"testing"
+)
 
 // func Example_main() {
 // 	main()
@@ -27,12 +29,12 @@ func TestMain(t *testing.T) {
 	// }
 
 	// Using struct for table-driven-testing
-	type Test struct {
-		lang Language
+	type test struct {
+		lang language
 		want string
 	}
 
-	var testTable = []Test{
+	var testTable = []test{
 		{lang: English, want: "Hello, World!"},
 		{lang: Hindi, want: "नमस्ते, दुनिया!"},
 		{lang: Marathi, want: "नमस्कार, जग!"},
@@ -45,6 +47,8 @@ func TestMain(t *testing.T) {
 	// testTable := Test{lang: English, want: "Hello, World!"}
 
 	for _, tt := range testTable {
+		// var te = language(English)
+		// println(te)
 		got := greet(tt.lang)
 		if got != tt.want {
 			t.Errorf("Expected: %q, Got: %q", tt.want, got)
