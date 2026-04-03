@@ -34,6 +34,8 @@ func TestMain(t *testing.T) {
 		want string
 	}
 
+	const Bihari = language("bh")
+
 	var testTable = []test{
 		{lang: English, want: "Hello, World!"},
 		{lang: Hindi, want: "नमस्ते, दुनिया!"},
@@ -42,13 +44,12 @@ func TestMain(t *testing.T) {
 		{lang: Rajasthani, want: "राम राम, दुनिया!"},
 		{lang: Gujarati, want: "નમસ્તે, દુનિયા!"},
 		{lang: Tamil, want: "வணக்கம், உலகம்!"},
-		// {lang: "English", want: ""},
+		{lang: Bihari, want: `Language "bh" not found!`},
 	}
+
 	// testTable := Test{lang: English, want: "Hello, World!"}
 
 	for _, tt := range testTable {
-		// var te = language(English)
-		// println(te)
 		got := greet(tt.lang)
 		if got != tt.want {
 			t.Errorf("Expected: %q, Got: %q", tt.want, got)

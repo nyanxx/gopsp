@@ -6,7 +6,7 @@ import (
 
 func main() {
 	// var greet string = greet()
-	greet := greet(Hindi)
+	greet := greet(Gujarati)
 
 	// var name string
 
@@ -44,8 +44,9 @@ var phrasebook = map[language]string{
 
 func greet(l language) string {
 	greeting, ok := phrasebook[l]
+
 	if !ok {
-		fmt.Printf("Language %q not found!", l)
+		return fmt.Sprintf("Language %q not found!", l)
 	}
 	return greeting
 }
