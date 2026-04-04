@@ -30,29 +30,68 @@ func TestMain(t *testing.T) {
 
 	// Using struct for table-driven-testing
 	type test struct {
-		lang language
-		want string
+		description string
+		lang        language
+		want        string
 	}
 
 	const Bihari = language("bh")
 
+	// I used slice of struct the book used maps.
 	var testTable = []test{
-		{lang: English, want: "Hello, World!"},
-		{lang: Hindi, want: "नमस्ते, दुनिया!"},
-		{lang: Marathi, want: "नमस्कार, जग!"},
-		{lang: Punjabi, want: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਦੁਨਿਆ!"},
-		{lang: Rajasthani, want: "राम राम, दुनिया!"},
-		{lang: Gujarati, want: "નમસ્તે, દુનિયા!"},
-		{lang: Tamil, want: "வணக்கம், உலகம்!"},
-		{lang: Bihari, want: `Language "bh" not found!`},
+		{
+			/// Can we dynamically add "en" in place of "English" below as "English" is a const with "en" as value
+			description: "English Language Greeting",
+			lang:        English,
+			want:        "Hello, World!",
+		},
+		{
+			description: "Hindi Language Greeting",
+			lang:        Hindi,
+			want:        "नमस्ते, दुनिया!",
+		},
+		{
+			description: "Marathi Language Greeting",
+			lang:        Marathi,
+			want:        "नमस्कार, जग!",
+		},
+		{
+			description: "Punjabi Language Greeting",
+			lang:        Punjabi,
+			want:        "ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਦੁਨਿਆ!",
+		},
+		{
+			description: "Rajasthani Language Greeting",
+			lang:        Rajasthani,
+			want:        "राम राम, दुनिया!",
+		},
+		{
+			description: "Gujarati Language Greeting",
+			lang:        Gujarati,
+			want:        "નમસ્તે, દુનિયા!",
+		},
+		{
+			description: "Tamil Language Greeting",
+			lang:        Tamil,
+			want:        "வணக்கம், உலகம்!",
+		},
+		{
+			description: "Bihari Language Greeting",
+			lang:        Bihari,
+			want:        `Language "bh" not found!`,
+		},
 	}
 
 	// testTable := Test{lang: English, want: "Hello, World!"}
 
+	// Each test run in seperate subset and goroutine.
 	for _, tt := range testTable {
-		got := greet(tt.lang)
-		if got != tt.want {
-			t.Errorf("Expected: %q, Got: %q", tt.want, got)
-		}
+		t.Run(tt.description, func(t *testing.T) {
+			got := greet(tt.lang)
+			if got != tt.want {
+				t.Errorf("expected: %q, Got: %q", tt.want, got)
+			}
+		})
 	}
+
 }
