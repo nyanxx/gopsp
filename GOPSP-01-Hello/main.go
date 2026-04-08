@@ -1,11 +1,14 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 )
 
 func main() {
-	greeting := greet(language("gu"))
+	var lang = flag.String("lang", "gu", "Select a language")
+	flag.Parse()
+	greeting := greet(language(*lang))
 	fmt.Println(greeting)
 }
 
@@ -23,7 +26,6 @@ var phrasebook = map[language]string{
 
 func greet(l language) string {
 	greeting, ok := phrasebook[l]
-
 	if !ok {
 		return fmt.Sprintf("Language %q not found!", l)
 	}
